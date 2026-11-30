@@ -5,7 +5,7 @@ import {
     createMenuItem,
     updateMenuItem,
     deleteMenuItem
-} from '../controllers/menuController.js';
+} from '../Controllers/menuController.js';
 import { protect, admin } from '../middleware/auth.js';
 
 const router = express.Router();

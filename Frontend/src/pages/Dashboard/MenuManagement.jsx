@@ -243,9 +243,19 @@ const MenuManagement = () => {
               >
                 <div className="relative h-52 overflow-hidden">
                   <img
-                    src={item.image}
+                    src={
+                      item.image && item.image.startsWith("http")
+                        ? item.image
+                        : `http://localhost:9000/${item.image ? item.image.replace(/\\/g, "/") : ""}`
+                    }
                     alt={item.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                    onError={(e) => {
+                      // Agar image kisi wajah se load na ho sake toh fallback placeholder show kare
+                      e.target.onerror = null;
+                      e.target.src =
+                        "https://via.placeholder.com/300?text=No+Image";
+                    }}
                   />
                   <div
                     className={`absolute top-3 left-3 ${getCategoryColor(item.category)} px-2 py-1 rounded-lg text-xs font-medium flex items-center gap-1`}

@@ -10,7 +10,7 @@ import userRoutes from "./Routes/users.js";
 import reviewRoutes from './Routes/reviewRoutes.js';
 import uploadRoutes from './Routes/uploadRoute.js';
 import contactRoutes from './Routes/contactRoutes.js';
-
+import path from "path";
 
 
 dotenv.config();
@@ -30,6 +30,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/reservations", reservationRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use('/api/contact', contactRoutes);
 
 

@@ -173,9 +173,18 @@ useEffect(() => {
                 onClick={() => navigate(`/menu/${item._id}`)}
               >
                 <img
-                  src={item.image}
+                  src={
+                    item.image && item.image.startsWith("http")
+                      ? item.image
+                      : `http://localhost:9000/${item.image ? item.image.replace(/\\/g, "/") : ""}`
+                  }
                   alt={item.name}
                   className="w-full h-full object-cover hover:scale-110 transition duration-500"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src =
+                      "https://via.placeholder.com/300?text=No+Image";
+                  }}
                 />
                 {item.popular && (
                   <span className="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold">

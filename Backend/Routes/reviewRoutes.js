@@ -6,7 +6,7 @@ import {
     getUserReviews,
     updateReview,
     deleteReview
-} from '../controllers/reviewController.js';
+} from '../Controllers/reviewController.js';
 
 const router = express.Router();
 

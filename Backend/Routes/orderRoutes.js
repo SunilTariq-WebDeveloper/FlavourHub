@@ -8,7 +8,7 @@ import {
     updatePaymentStatus,
     updateBothStatuses,
     cancelOrder
-} from '../controllers/orderController.js';
+} from '../Controllers/orderController.js';
 
 const router = express.Router();
 router.post('/', createOrder);

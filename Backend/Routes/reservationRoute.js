@@ -5,7 +5,7 @@ import {
     updateReservationStatus,
     cancelReservation,
     getMyReservations
-} from '../controllers/reservationController.js';
+} from '../Controllers/reservationController.js';
 
 const router = express.Router();
 

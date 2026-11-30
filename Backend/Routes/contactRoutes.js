@@ -5,7 +5,7 @@ import {
     getContactById,
     updateContactStatus,
     deleteContact
-} from '../controllers/contactController.js';
+} from '../Controllers/contactController.js';
 import { protect } from '../middleware/auth.js';
 
 const router = express.Router();

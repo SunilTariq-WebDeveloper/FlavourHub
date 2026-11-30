@@ -1,6 +1,6 @@
 import express from "express";
 import upload from "../config/multer.js";
-import { uploadImage, deleteImage } from "../controllers/uploadController.js";
+import { uploadImage, deleteImage } from "../Controllers/uploadController.js";
 import { protect } from "../middleware/auth.js";
 
 const router = express.Router();

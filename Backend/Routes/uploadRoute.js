@@ -1,5 +1,5 @@
 import express from "express";
-import upload from "../config/multer.js";
+import upload from "../Config/multer.js";
 import { uploadImage, deleteImage } from "../Controllers/uploadController.js";
 import { protect } from "../middleware/auth.js";
 

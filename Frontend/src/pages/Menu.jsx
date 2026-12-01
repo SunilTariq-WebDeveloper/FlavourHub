@@ -176,7 +176,7 @@ useEffect(() => {
                   src={
                     item.image && item.image.startsWith("http")
                       ? item.image
-                      : `https://flavourhub-t6ko.onrender.com/${item.image ? item.image.replace(/\\/g, "/") : ""}`
+                      : `https://flavourhub-t6ko.onrender.com/${item.image ? item.image.replace(/\\/g, "/").replace(/^\/+/, "") : ""}`
                   }
                   alt={item.name}
                   className="w-full h-full object-cover hover:scale-110 transition duration-500"

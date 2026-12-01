@@ -33,7 +33,9 @@ const DashboardReservations = () => {
 
   const fetchReservations = async () => {
     try {
-      const res = await axios.get("http://localhost:9000/api/reservations/all");
+      const res = await axios.get(
+        "https://flavourhub-t6ko.onrender.com/api/reservations/all",
+      );
       const data = res.data.data;
       setReservations(data);
 
@@ -58,9 +60,12 @@ const DashboardReservations = () => {
 
   const updateStatus = async (id, newStatus) => {
     try {
-      await axios.put(`http://localhost:9000/api/reservations/update/${id}`, {
-        status: newStatus,
-      });
+      await axios.put(
+        `https://flavourhub-t6ko.onrender.com/api/reservations/update/${id}`,
+        {
+          status: newStatus,
+        },
+      );
       setReservations(
         reservations.map((res) =>
           res._id === id ? { ...res, status: newStatus } : res,

@@ -46,7 +46,9 @@ const SingleItem = ({ addToCart }) => {
     const fetchItem = async () => {
       try {
         setLoading(true);
-        const res = await fetch(`http://localhost:9000/api/menu/${id}`);
+        const res = await fetch(
+          `https://flavourhub-t6ko.onrender.com/api/menu/${id}`,
+        );
         const data = await res.json();
         setItem(data.data);
       } catch (error) {

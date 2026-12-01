@@ -12,7 +12,7 @@ export default function UsersDashboard() {
     const fetchUsers = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:9000/api/users/all-users",
+          "https://flavourhub-t6ko.onrender.com/api/users/all-users",
         );
         setUsers(res.data.users || []);
       } catch (err) {

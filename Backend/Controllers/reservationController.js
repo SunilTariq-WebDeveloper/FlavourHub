@@ -1,4 +1,4 @@
-import Reservation from '../models/Reservation.js';
+import Reservation from '../Models/reservation.js';
 import { getAuth } from '@clerk/express';
 export const createReservation = async (req, res) => {
     try {

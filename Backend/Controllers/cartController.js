@@ -1,5 +1,5 @@
 import Cart from '../Models/Cart.js';
-import MenuItem from '../models/MenuItem.js';
+import MenuItem from '../Models/MenuItem.js';
 
 export const getCart = async (req, res) => {
     try {

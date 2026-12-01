@@ -1,4 +1,4 @@
-import Contact from '../Models/Contact.js';
+import Contact from '../Models/contact.js';
 export const createContact = async (req, res) => {
     try {
         const { name, email, subject, message } = req.body;

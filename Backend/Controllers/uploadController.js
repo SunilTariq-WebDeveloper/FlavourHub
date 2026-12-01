@@ -59,16 +59,16 @@ export const uploadImage = async (req, res) => {
         });
     } catch (error) {
         console.error("❌ Cloudinary upload error:", {
-            message: error.message,
-            http_code: error.http_code,
-            name: error.name,
+            message: error?.message,
+            http_code: error?.http_code,
+            error: error?.error,
+            name: error?.name,
         });
         res.status(500).json({
             success: false,
-            error: error.message || "Cloudinary upload failed",
+            error: error?.message || "Cloudinary upload failed",
         });
-    
-    }}
+    } }
 
 
 export const deleteImage = async (req, res) => {

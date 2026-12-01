@@ -5,7 +5,7 @@ import { clerkMiddleware } from "@clerk/express";
 import connectDB from "./Config/db.js";
 import menuRoutes from './Routes/menuRoutes.js';
 import reservationRoutes from './Routes/reservationRoute.js';
-import orderRoutes from './routes/orderRoutes.js';
+import orderRoutes from './Routes/orderRoutes.js';
 import userRoutes from "./Routes/users.js";
 import reviewRoutes from './Routes/reviewRoutes.js';
 import uploadRoutes from './Routes/uploadRoute.js';

@@ -1,12 +1,16 @@
 import { v2 as cloudinary } from "cloudinary";
 
-cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+const configureCloudinary = () => {
+    cloudinary.config({
+        cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+        api_key: process.env.CLOUDINARY_API_KEY,
+        api_secret: process.env.CLOUDINARY_API_SECRET,
+    });
+};
 
 const uploadBufferToCloudinary = (buffer, folder = "flavourhub/menu") => {
+    configureCloudinary();
+
     return new Promise((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream(
             {
@@ -30,9 +34,7 @@ const extractPublicId = (imageUrl) => {
     if (idx === -1) return null;
 
     let afterUpload = withoutQuery.slice(idx + uploadMarker.length);
-    // Remove version prefix like v1700000000/ if present
     afterUpload = afterUpload.replace(/^v\d+\//, "");
-    // Remove file extension (.jpg, .png, .webp, etc.)
     return afterUpload.replace(/\.[^/.]+$/, "");
 };
 
@@ -59,13 +61,14 @@ export const uploadImage = async (req, res) => {
         console.error("❌ Cloudinary upload error:", error);
         res.status(500).json({
             success: false,
-            error: error.message,
+            error: error.message || "Cloudinary upload failed",
         });
     }
 };
 
 export const deleteImage = async (req, res) => {
     try {
+        configureCloudinary();
         const { imageUrl, publicId } = req.body;
         const targetPublicId = publicId || extractPublicId(imageUrl);
 
@@ -87,7 +90,7 @@ export const deleteImage = async (req, res) => {
         console.error("❌ Cloudinary delete error:", error);
         res.status(500).json({
             success: false,
-            error: error.message,
+            error: error.message || "Cloudinary delete failed",
         });
     }
 };

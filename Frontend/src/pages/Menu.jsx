@@ -14,7 +14,7 @@ const Menu = ({ searchTerm = "" }) => {
 useEffect(() => {
   const fetchMenu = async () => {
     try {
-      const res = await fetch("http://localhost:9000/api/menu");
+      const res = await fetch("https://flavourhub-t6ko.onrender.com/api/menu");
       const data = await res.json();
       console.log("Fetched menu items:", data.data); // Debug log
       console.log(

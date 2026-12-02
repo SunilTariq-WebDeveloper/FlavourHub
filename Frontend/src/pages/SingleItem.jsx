@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { useAuth } from "@clerk/clerk-react";
+import { useCart } from "../context/CartContext";
 import {
   FaStar,
   FaClock,
@@ -26,7 +27,8 @@ import {
 
 const API_URL = process.env.REACT_APP_API_URL || "http://localhost:9000/api";
 
-const SingleItem = ({ addToCart }) => {
+const SingleItem = () => {
+  const { addToCart } = useCart();
   const { id } = useParams();
   const navigate = useNavigate();
   const { getToken, isSignedIn, user } = useAuth();
@@ -99,18 +101,18 @@ const SingleItem = ({ addToCart }) => {
       setQuantity((prev) => prev - 1);
     }
   };
+const handleAddToCart = () => {
+  addToCart(item, quantity);
 
-  const handleAddToCart = () => {
-    addToCart({ ...item, quantity });
-    setAddedToCart(true);
-    successToast(`${item.name} added to cart!`);
-    setTimeout(() => setAddedToCart(false), 2000);
-  };
+  setAddedToCart(true);
+  successToast(`${item.name} added to cart!`);
 
-  const handleBuyNow = () => {
-    addToCart({ ...item, quantity });
-    navigate("/cart");
-  };
+  setTimeout(() => setAddedToCart(false), 2000);
+};
+ const handleBuyNow = () => {
+   addToCart(item, quantity);
+   navigate("/cart");
+ };
 
   if (loading) {
     return (
